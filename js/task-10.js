@@ -6,19 +6,21 @@ const refs = {
   input: document.querySelector("input"),
 };
 
-let width = 20;
+let width = 30;
 
 refs.createBtn.addEventListener("click", createDiv);
 refs.destroyBtn.addEventListener("click", destroy);
 refs.clearBtn.addEventListener("click", clear);
 
-function createDiv() {
-  for (let i = 0; i < refs.input.value; i += 1) {
+function createDiv(amount) {
+  amount = refs.input.value;
+
+  for (let i = 0; i < amount; i += 1) {
     const color = getRandomHexColor();
     const create = document.createElement("div");
 
-    create.style.width = width + "px";
-    create.style.height = width + "px";
+    create.style.width = `${width}px`;
+    create.style.height = `${width}px`;
     create.style.backgroundColor = color;
 
     refs.box.append(create);
@@ -34,7 +36,7 @@ function destroy() {
 }
 
 function clear() {
-  refs.box.textContent = "";
+  refs.box.innerHTML = "";
   width = 30;
 }
 

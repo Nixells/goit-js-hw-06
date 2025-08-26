@@ -16,17 +16,18 @@ const images = [
 const listGallery = document.querySelector(".gallery");
 console.log(listGallery);
 
-images.forEach((image) => {
-  const createImage = document.createElement("img");
+const img = images
+  .map(
+    (image) =>
+      `<li>
+      <img src="${image.url} alt="${image.alt}"></img>
+    </li>`
+  )
+  .join("");
+console.log(img);
 
-  const createListEl = document.createElement("li");
-
-  createImage.src = image.url;
-  createImage.alt = image.alt;
-
-  listGallery.append(createListEl, createImage);
-  listGallery.style.display = "flex";
-  listGallery.style.justifyContent = "space-around";
-});
+listGallery.insertAdjacentHTML("afterbegin", img);
+listGallery.style.display = "flex";
+listGallery.style.justifyContent = "space-around";
 
 // COMPLETE
